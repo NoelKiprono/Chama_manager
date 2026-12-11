@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Create Chama{% endblock %}
+{% block content %}
+<div class="row justify-content-center py-2">
+  <div class="col-md-7 col-lg-6">
+    <div class="card card-modern p-2">
+      <div class="card-body p-4">
+        <h4 class="fw-bold mb-1">Start a New Chama</h4>
+        <p class="text-muted small mb-4">You will automatically be assigned as the group Treasurer/Admin.</p>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">{{ field.label }}</label>
+              {{ field }}
+              {% if field.help_text %}
+                <div class="form-text small">{{ field.help_text }}</div>
+              {% endif %}
+              {% if field.errors %}
+                <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+          <div class="d-flex gap-2 pt-2">
+            <button type="submit" class="btn btn-mpesa px-4 py-2 rounded-3">Create Chama</button>
+            <a href="{% url 'chama_list' %}" class="btn btn-light border px-4 py-2 rounded-3">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

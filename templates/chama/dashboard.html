@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+{% block title %}{{ chama.name }} - Dashboard{% endblock %}
+{% block content %}
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <h2 class="fw-bold mb-0">{{ chama.name }}</h2>
+                <span class="badge rounded-pill {% if is_admin %}bg-success-subtle text-success{% else %}bg-primary-subtle text-primary{% endif %} px-3 py-2">
+        {{ membership.get_role_display }}
+      </span>
+            </div>
+            <span class="text-muted small"><i
+                    class="bi bi-phone me-1"></i>M-Pesa Number: {{ user.phone_number|default:"Not set" }}</span>
+        </div>
+        <div class="d-flex gap-2">
+            {% if is_admin or user.is_superuser %}
+                <a href="{% url 'edit_chama' chama.id %}" class="btn btn-outline-dark rounded-3 px-3">
+                    <i class="bi bi-pencil-square me-1"></i> Edit Chama
+                </a>
+            {% endif %}
+
+            <a href="{% url 'loans' chama.id %}" class="btn btn-primary rounded-3 px-3">
+                <i class="bi bi-cash-coin me-1"></i> Loans
+            </a>
+            <a href="{% url 'chama_list' %}" class="btn btn-light border rounded-3 px-3">
+                <i class="bi bi-grid me-1"></i> All Chamas
+            </a>
+        </div>
+    </div>
+
+    <div id="mpesa-status-banner"
+         class="alert alert-warning d-none rounded-3 shadow-sm border-0 d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+            <div id="mpesa-spinner" class="spinner-border spinner-border-sm text-warning" role="status"></div>
+            <span id="mpesa-status-text">Waiting for M-Pesa PIN confirmation on your phone...</span>
+        </div>
+        <button type="button" id="mpesa-dismiss-btn" class="btn-close" aria-label="Close"></button>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card card-modern p-3 h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="kpi-icon bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-piggy-bank"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small">Total Chama Pool</div>
+                        <h4 class="fw-bold mb-0">KES {{ total_pool|floatformat:2 }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-modern p-3 h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="kpi-icon bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small">My Contributions</div>
+                        <h4 class="fw-bold mb-0">KES {{ my_total|floatformat:2 }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-modern p-3 h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="kpi-icon bg-warning bg-opacity-10 text-warning">
+                        <i class="bi bi-bank"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small">Active / Pending Loans</div>
+                        <h4 class="fw-bold mb-0">{{ active_loans.count }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card card-modern mb-4 border-start border-4 border-success">
+        <div class="card-body p-4">
+            <div class="row align-items-center g-3">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-1"><i class="bi bi-phone-vibrate text-success me-2"></i>Make a Contribution
+                    </h5>
+                    <p class="text-muted small mb-0">Triggers an instant M-Pesa STK Push prompt to
+                        <strong>{{ user.phone_number|default:"your phone" }}</strong>.</p>
+                </div>
+                <div class="col-md-6">
+                    <form method="post" action="{% url 'pay_contribution' chama.id %}" class="d-flex gap-2">
+                        {% csrf_token %}
+                        <div class="input-group">
+                            <span class="input-group-text bg-light fw-semibold">KES</span>
+                            <input type="number" name="amount" step="1" min="1"
+                                   value="{{ chama.monthly_contribution|floatformat:0 }}" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-mpesa px-4 rounded-3 text-nowrap">
+                            Pay Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card card-modern">
+        <div class="card-body p-4">
+            <h5 class="fw-bold mb-3">Recent M-Pesa Transactions</h5>
+            <div class="table-responsive">
+                <table class="table table-modern table-hover align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Amount</th>
+                        <th>M-Pesa Receipt</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for c in recent_contributions %}
+                        <tr>
+                            <td class="fw-semibold">{{ c.membership.user.username }}</td>
+                            <td>KES {{ c.amount|floatformat:2 }}</td>
+                            <td><code class="text-dark">{{ c.mpesa_receipt|default:"—" }}</code></td>
+                            <td>
+                                {% if c.status == "COMPLETED" %}
+                                    <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2">Completed</span>
+                                {% elif c.status == "PENDING" %}
+                                    <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis px-3 py-2">Pending</span>
+                                {% else %}
+                                    <span class="badge rounded-pill bg-danger-subtle text-danger px-3 py-2">Failed</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-muted small">{{ c.created_at|date:"M d, Y • H:i" }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">No contributions recorded yet.</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+<div class="card card-modern mt-4">
+  <div class="card-body p-4">
+    <h5 class="fw-bold mb-3">Members &amp; Roles</h5>
+    <div class="table-responsive">
+      <table class="table table-modern align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Member</th>
+            <th>Phone</th>
+            <th>{{ current_month_label }}</th>
+            <th>Current Role</th>
+            {% if is_admin %}<th>Assign Role</th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in members %}
+            <tr>
+              <td class="fw-semibold">{{ m.user.username }}</td>
+              <td class="text-muted small">{{ m.user.phone_number|default:"—" }}</td>
+
+
+              <td>
+                {% if m.is_compliant %}
+                  <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2">
+                    <i class="bi bi-check-circle me-1"></i>Paid (KES {{ m.paid_this_month|floatformat:0 }})
+                  </span>
+                {% else %}
+                  <span class="badge rounded-pill bg-danger-subtle text-danger px-3 py-2">
+                    <i class="bi bi-exclamation-circle me-1"></i>Due (KES {{ m.paid_this_month|floatformat:0 }} / {{ chama.monthly_contribution|floatformat:0 }})
+                  </span>
+                {% endif %}
+              </td>
+
+              <td>
+                <span class="badge rounded-pill {% if m.role == 'ADMIN' %}bg-dark text-white{% elif m.role == 'TREASURER' %}bg-success-subtle text-success{% else %}bg-primary-subtle text-primary{% endif %} px-3 py-2">
+                  {{ m.get_role_display }}
+                </span>
+              </td>
+              {% if is_admin %}
+                <td>
+                  <form method="post" action="{% url 'update_member_role' chama.id m.id %}" class="d-flex gap-2">
+                    {% csrf_token %}
+                    <select name="role" class="form-select form-select-sm" style="max-width: 160px;">
+                      <option value="MEMBER" {% if m.role == 'MEMBER' %}selected{% endif %}>Member</option>
+                      <option value="TREASURER" {% if m.role == 'TREASURER' %}selected{% endif %}>Treasurer</option>
+                      <option value="ADMIN" {% if m.role == 'ADMIN' %}selected{% endif %}>General Admin</option>
+                    </select>
+                    <button type="submit" class="btn btn-outline-dark btn-sm">Save</button>
+                  </form>
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>{% endblock %}
+
+{% block scripts %}
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const checkoutId = params.get("checkout_id");
+
+        if (checkoutId) {
+            const banner = document.getElementById("mpesa-status-banner");
+            const statusText = document.getElementById("mpesa-status-text");
+            const spinner = document.getElementById("mpesa-spinner");
+            const dismissBtn = document.getElementById("mpesa-dismiss-btn");
+
+            banner.classList.remove("d-none");
+
+            let attempts = 0;
+            const maxAttempts = 9;
+
+            const stopPolling = (message) => {
+                clearInterval(interval);
+                spinner.classList.add("d-none");
+                statusText.textContent = message;
+                window.history.replaceState({}, document.title, window.location.pathname);
+            };
+
+            dismissBtn.addEventListener("click", () => {
+                clearInterval(interval);
+                banner.classList.add("d-none");
+                window.history.replaceState({}, document.title, window.location.pathname);
+            });
+
+            const interval = setInterval(async () => {
+                attempts += 1;
+                try {
+                    const res = await fetch(`/mpesa/status/${checkoutId}/`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.status === "COMPLETED" || data.status === "FAILED") {
+                            clearInterval(interval);
+                            window.location.href = window.location.pathname;
+                            return;
+                        }
+                    }
+                } catch (e) {
+                }
+
+                if (attempts >= maxAttempts) {
+                    stopPolling("No confirmation received yet. If you cancelled, you can try paying again.");
+                }
+            }, 5000);
+        }
+    </script>
+{% endblock %}%}

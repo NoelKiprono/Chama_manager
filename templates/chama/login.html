@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Login - Chama Manager{% endblock %}
+{% block content %}
+<div class="row justify-content-center align-items-center py-4">
+  <div class="col-md-5 col-lg-4">
+    <div class="card card-modern p-2">
+      <div class="card-body p-4">
+        <div class="text-center mb-4">
+          <div class="kpi-icon bg-success bg-opacity-10 text-success mx-auto mb-3">
+            <i class="bi bi-shield-lock"></i>
+          </div>
+          <h4 class="fw-bold mb-1">Welcome Back</h4>
+          <p class="text-muted small mb-0">Sign in to manage your chama savings</p>
+        </div>
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger small py-2">{{ form.non_field_errors.0 }}</div>
+          {% endif %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}
+                <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-mpesa w-100 py-2 rounded-3 mt-2">Sign In</button>
+        </form>
+
+        <p class="mt-4 mb-0 text-center small text-muted">
+          New to Chama Manager? <a href="{% url 'register' %}" class="text-success fw-semibold text-decoration-none">Create account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

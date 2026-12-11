@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}My Chamas - Chama Manager{% endblock %}
+{% block content %}
+<div class="card card-modern bg-white mb-4 p-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+      <h3 class="fw-bold mb-1">Hello, {{ user.username }}</h3>
+      <p class="text-muted mb-0">Select a chama to view contributions, trigger M-Pesa payments, or manage loans.</p>
+    </div>
+      {% if user.is_superuser %}
+
+    <a href="{% url 'create_chama' %}" class="btn btn-mpesa rounded-3 px-4 py-2">
+      <i class="bi bi-plus-lg me-1"></i> Create Chama
+    </a>
+      {% endif %}
+
+  </div>
+</div>
+
+<h5 class="fw-bold mb-3">Your Chamas</h5>
+<div class="row g-3 mb-5">
+  {% for m in my_memberships %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-modern card-hover h-100">
+        <div class="card-body d-flex flex-column p-4">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="badge rounded-pill {% if m.role == 'ADMIN' %}bg-success-subtle text-success{% else %}bg-primary-subtle text-primary{% endif %} px-3 py-2">
+              {{ m.get_role_display }}
+            </span>
+            <span class="text-muted small"><i class="bi bi-calendar3 me-1"></i>Monthly</span>
+          </div>
+          <h5 class="fw-bold mb-2">{{ m.chama.name }}</h5>
+          <p class="text-muted small flex-grow-1">{{ m.chama.description|default:"Group savings and loan management." }}</p>
+          <div class="border-top pt-3 mt-2 d-flex justify-content-between align-items-center">
+            <div>
+              <div class="text-muted" style="font-size: 0.75rem;">Target</div>
+              <div class="fw-bold text-dark">KES {{ m.chama.monthly_contribution|floatformat:0 }}</div>
+            </div>
+            <a href="{% url 'dashboard' m.chama.id %}" class="btn btn-dark btn-sm rounded-3 px-3 py-2">
+              Open <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="card card-modern p-4 text-center text-muted">
+        You haven't joined any chama yet. Create one above or join one below.
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+{% if other_chamas %}
+  <h5 class="fw-bold mb-3">Discover Chamas to Join</h5>
+  <div class="row g-3">
+    {% for chama in other_chamas %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-modern card-hover h-100">
+          <div class="card-body d-flex flex-column p-4">
+            <h5 class="fw-bold mb-2">{{ chama.name }}</h5>
+            <p class="text-muted small flex-grow-1">{{ chama.description|default:"Open for new members." }}</p>
+            <div class="border-top pt-3 mt-2 d-flex justify-content-between align-items-center">
+              <div>
+                <div class="text-muted" style="font-size: 0.75rem;">Monthly</div>
+                <div class="fw-bold">KES {{ chama.monthly_contribution|floatformat:0 }}</div>
+              </div>
+              <form method="post" action="{% url 'join_chama' chama.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-success btn-sm rounded-3 px-3 py-2">
+                  <i class="bi bi-person-plus me-1"></i> Join
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}
