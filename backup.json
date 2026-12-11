@@ -1,0 +1,745 @@
+[
+{
+  "model": "sessions.session",
+  "pk": "pvj2p7c29t8i3bgj5a98o7rvl6y0jxp0",
+  "fields": {
+    "session_data": ".eJxVjEsOwiAUAO_y1obwKb8u3XsGAo-HVA0kpV0Z726adKHbmcm8IcR9q2EftIYlwwwGLr8sRXxSO0R-xHbvDHvb1iWxI2GnHezWM72uZ_s3qHFUmGFSmQqim7IxnjspiGdRkhTIrfNKS540WUs2-egmhcpYLIiYpPYWscDnC-bVOEM:1xc1eD:pcqpshyFwpcE62lG2_Gzy7oFP1QXo8cNiHPhBUodc8w",
+    "expire_date": "2026-12-25T14:30:57.197Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "rqyhvfu3eijqwdof0x9fqil6hyw8pl6z",
+  "fields": {
+    "session_data": ".eJxVjDEKwzAMAP-iuZjYsoKdsXvfECxZrtOWBOJkKv17CWRo17vj3jCmfavj3nQdpwwDEFx-GSd56nyI_EjzfTGyzNs6sTkSc9pmbkvW1_Vs_wY1tQoDaBDrCF0J6pCtoPNd4MhKHtEVW0L0nSXPyoQxkubO9mJRtHdKKvD5AsrBN20:1xbzHM:7Ln86QwGvdZCfSQwEvJGcBSxKtnRP5k1AT_Riqc8xaM",
+    "expire_date": "2026-12-25T11:59:12.715Z"
+  }
+},
+{
+  "model": "chama.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$z8UDdlsceVx1NwW1KOkyYq$r5FXowhTMbARO6/WuxmC1pjixSTkpd+ewp0Ozq45Hvw=",
+    "last_login": "2026-12-11T14:28:46.788Z",
+    "is_superuser": true,
+    "username": "Maiyo_Noel",
+    "first_name": "Noel",
+    "last_name": "Maiyo",
+    "email": "noelmaiyrono@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-10T19:41:40Z",
+    "phone_number": "254748886950",
+    "id_number": "12345678",
+    "groups": [],
+    "user_permissions": [
+      [
+        "add_logentry",
+        "admin",
+        "logentry"
+      ],
+      [
+        "change_logentry",
+        "admin",
+        "logentry"
+      ],
+      [
+        "delete_logentry",
+        "admin",
+        "logentry"
+      ],
+      [
+        "view_logentry",
+        "admin",
+        "logentry"
+      ],
+      [
+        "add_group",
+        "auth",
+        "group"
+      ],
+      [
+        "change_group",
+        "auth",
+        "group"
+      ],
+      [
+        "delete_group",
+        "auth",
+        "group"
+      ],
+      [
+        "view_group",
+        "auth",
+        "group"
+      ],
+      [
+        "add_permission",
+        "auth",
+        "permission"
+      ],
+      [
+        "change_permission",
+        "auth",
+        "permission"
+      ],
+      [
+        "delete_permission",
+        "auth",
+        "permission"
+      ],
+      [
+        "view_permission",
+        "auth",
+        "permission"
+      ],
+      [
+        "add_chamagroup",
+        "chama",
+        "chamagroup"
+      ],
+      [
+        "change_chamagroup",
+        "chama",
+        "chamagroup"
+      ],
+      [
+        "delete_chamagroup",
+        "chama",
+        "chamagroup"
+      ],
+      [
+        "view_chamagroup",
+        "chama",
+        "chamagroup"
+      ],
+      [
+        "add_contribution",
+        "chama",
+        "contribution"
+      ],
+      [
+        "change_contribution",
+        "chama",
+        "contribution"
+      ],
+      [
+        "delete_contribution",
+        "chama",
+        "contribution"
+      ],
+      [
+        "view_contribution",
+        "chama",
+        "contribution"
+      ],
+      [
+        "add_loan",
+        "chama",
+        "loan"
+      ],
+      [
+        "change_loan",
+        "chama",
+        "loan"
+      ],
+      [
+        "delete_loan",
+        "chama",
+        "loan"
+      ],
+      [
+        "view_loan",
+        "chama",
+        "loan"
+      ],
+      [
+        "add_membership",
+        "chama",
+        "membership"
+      ],
+      [
+        "change_membership",
+        "chama",
+        "membership"
+      ],
+      [
+        "delete_membership",
+        "chama",
+        "membership"
+      ],
+      [
+        "view_membership",
+        "chama",
+        "membership"
+      ],
+      [
+        "add_user",
+        "chama",
+        "user"
+      ],
+      [
+        "change_user",
+        "chama",
+        "user"
+      ],
+      [
+        "delete_user",
+        "chama",
+        "user"
+      ],
+      [
+        "view_user",
+        "chama",
+        "user"
+      ],
+      [
+        "add_contenttype",
+        "contenttypes",
+        "contenttype"
+      ],
+      [
+        "change_contenttype",
+        "contenttypes",
+        "contenttype"
+      ],
+      [
+        "delete_contenttype",
+        "contenttypes",
+        "contenttype"
+      ],
+      [
+        "view_contenttype",
+        "contenttypes",
+        "contenttype"
+      ],
+      [
+        "add_session",
+        "sessions",
+        "session"
+      ],
+      [
+        "change_session",
+        "sessions",
+        "session"
+      ],
+      [
+        "delete_session",
+        "sessions",
+        "session"
+      ],
+      [
+        "view_session",
+        "sessions",
+        "session"
+      ]
+    ]
+  }
+},
+{
+  "model": "chama.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$CulhBYHtRO9Hepg7o6RuSz$jH4w3UEmKVn0cOeqHNhrTFKAA1uhQOt4KI/vt4xEUwY=",
+    "last_login": "2026-12-11T11:47:42Z",
+    "is_superuser": false,
+    "username": "Kiprono",
+    "first_name": "",
+    "last_name": "",
+    "email": "noel@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-10T22:30:28Z",
+    "phone_number": "254712345678",
+    "id_number": "00000000",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "chama.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$DpzDB7euq9lA5pi3I7CtSN$NHExJcunxFScq5pUjURVbW49rR04P6+nZ7EDS/ThKd0=",
+    "last_login": "2026-12-11T00:41:01Z",
+    "is_superuser": false,
+    "username": "Geith",
+    "first_name": "",
+    "last_name": "",
+    "email": "geith@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-10T23:26:04Z",
+    "phone_number": "254712345678",
+    "id_number": "11111111",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "chama.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$8DP3pJqItuadd9G8RnaB3A$Qy4qRrIAcp9nHa4N2GjiQnj2K4hAH8gd2WwaE20YbXU=",
+    "last_login": "2026-12-11T10:02:18Z",
+    "is_superuser": false,
+    "username": "Dan",
+    "first_name": "Dan",
+    "last_name": "Dan",
+    "email": "Dan@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T10:02:17Z",
+    "phone_number": "254712345678",
+    "id_number": "22222222",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "chama.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$Sn6bkjGsWt3ys2vySXnwOR$YsycQU9I8/DPQ6lumBKOhH4a2jIpHe1VZh1vqW77n90=",
+    "last_login": "2026-12-11T11:59:12.705Z",
+    "is_superuser": false,
+    "username": "Seth",
+    "first_name": "",
+    "last_name": "",
+    "email": "seth@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T11:59:11.906Z",
+    "phone_number": "254711111111",
+    "id_number": "10000000",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "chama.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$uQJITzWcb95M89alOskNNk$KIaVAjTeIO4NDLw/4/Ixd0LSETAwKWktIZy+JMeWg7g=",
+    "last_login": "2026-12-11T14:30:57.192Z",
+    "is_superuser": false,
+    "username": "Tasha",
+    "first_name": "",
+    "last_name": "",
+    "email": "tasha@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T14:30:55.546Z",
+    "phone_number": "254123890744",
+    "id_number": "21111111",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "chama.chamagroup",
+  "pk": 1,
+  "fields": {
+    "name": "UMOJA PROGRESS GROUP",
+    "description": "Monthly pooled savings for small business capital, emergency support, and affordable member development loans.",
+    "monthly_contribution": "2000.00",
+    "interest_rate": "10.00",
+    "created_by": [
+      "Maiyo_Noel"
+    ],
+    "created_at": "2026-12-10T22:17:38.540Z"
+  }
+},
+{
+  "model": "chama.chamagroup",
+  "pk": 2,
+  "fields": {
+    "name": "YOUNG SAVERS CIRCLE",
+    "description": "Flexible monthly savings circle helping young professionals and students build emergency funds and finance side hustles.",
+    "monthly_contribution": "500.00",
+    "interest_rate": "5.00",
+    "created_by": [
+      "Maiyo_Noel"
+    ],
+    "created_at": "2026-12-11T11:44:11.455Z"
+  }
+},
+{
+  "model": "chama.membership",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "Maiyo_Noel"
+    ],
+    "chama": 1,
+    "role": "ADMIN",
+    "joined_at": "2026-12-10T22:17:38.560Z"
+  }
+},
+{
+  "model": "chama.membership",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "Kiprono"
+    ],
+    "chama": 1,
+    "role": "TREASURER",
+    "joined_at": "2026-12-10T22:31:26.845Z"
+  }
+},
+{
+  "model": "chama.membership",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "Geith"
+    ],
+    "chama": 1,
+    "role": "MEMBER",
+    "joined_at": "2026-12-10T23:27:18.733Z"
+  }
+},
+{
+  "model": "chama.membership",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "Dan"
+    ],
+    "chama": 1,
+    "role": "MEMBER",
+    "joined_at": "2026-12-11T10:03:11.384Z"
+  }
+},
+{
+  "model": "chama.membership",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "Maiyo_Noel"
+    ],
+    "chama": 2,
+    "role": "ADMIN",
+    "joined_at": "2026-12-11T11:44:11.466Z"
+  }
+},
+{
+  "model": "chama.membership",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "Kiprono"
+    ],
+    "chama": 2,
+    "role": "TREASURER",
+    "joined_at": "2026-12-11T11:47:53.451Z"
+  }
+},
+{
+  "model": "chama.membership",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "Seth"
+    ],
+    "chama": 2,
+    "role": "MEMBER",
+    "joined_at": "2026-12-11T11:59:17.016Z"
+  }
+},
+{
+  "model": "chama.membership",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "Seth"
+    ],
+    "chama": 1,
+    "role": "MEMBER",
+    "joined_at": "2026-12-11T11:59:23.338Z"
+  }
+},
+{
+  "model": "chama.membership",
+  "pk": 9,
+  "fields": {
+    "user": [
+      "Tasha"
+    ],
+    "chama": 2,
+    "role": "MEMBER",
+    "joined_at": "2026-12-11T14:31:03.500Z"
+  }
+},
+{
+  "model": "chama.membership",
+  "pk": 10,
+  "fields": {
+    "user": [
+      "Tasha"
+    ],
+    "chama": 1,
+    "role": "MEMBER",
+    "joined_at": "2026-12-11T14:31:10.633Z"
+  }
+},
+{
+  "model": "chama.contribution",
+  "pk": 5,
+  "fields": {
+    "membership": 1,
+    "amount": "500.00",
+    "checkout_request_id": "ws_CO_111220261036355748886950",
+    "mpesa_receipt": null,
+    "status": "FAILED",
+    "created_at": "2026-12-11T07:36:34.359Z"
+  }
+},
+{
+  "model": "chama.contribution",
+  "pk": 6,
+  "fields": {
+    "membership": 1,
+    "amount": "500.00",
+    "checkout_request_id": "ws_CO_111220261053496748886950",
+    "mpesa_receipt": null,
+    "status": "FAILED",
+    "created_at": "2026-12-11T07:53:48.356Z"
+  }
+},
+{
+  "model": "chama.contribution",
+  "pk": 8,
+  "fields": {
+    "membership": 1,
+    "amount": "500.00",
+    "checkout_request_id": "ws_CO_111220261107250748886950",
+    "mpesa_receipt": null,
+    "status": "FAILED",
+    "created_at": "2026-12-11T08:07:23.615Z"
+  }
+},
+{
+  "model": "chama.contribution",
+  "pk": 10,
+  "fields": {
+    "membership": 1,
+    "amount": "500.00",
+    "checkout_request_id": "ws_CO_111220261137515748886950",
+    "mpesa_receipt": null,
+    "status": "FAILED",
+    "created_at": "2026-12-11T08:37:50.185Z"
+  }
+},
+{
+  "model": "chama.contribution",
+  "pk": 12,
+  "fields": {
+    "membership": 1,
+    "amount": "500.00",
+    "checkout_request_id": "ws_CO_111220261138576748886950",
+    "mpesa_receipt": null,
+    "status": "FAILED",
+    "created_at": "2026-12-11T08:38:56.091Z"
+  }
+},
+{
+  "model": "chama.contribution",
+  "pk": 13,
+  "fields": {
+    "membership": 1,
+    "amount": "500.00",
+    "checkout_request_id": "ws_CO_111220261139561748886950",
+    "mpesa_receipt": null,
+    "status": "FAILED",
+    "created_at": "2026-12-11T08:39:54.660Z"
+  }
+},
+{
+  "model": "chama.contribution",
+  "pk": 15,
+  "fields": {
+    "membership": 1,
+    "amount": "500.00",
+    "checkout_request_id": "ws_CO_111220261152311748886950",
+    "mpesa_receipt": null,
+    "status": "FAILED",
+    "created_at": "2026-12-11T08:52:29.619Z"
+  }
+},
+{
+  "model": "chama.loan",
+  "pk": 1,
+  "fields": {
+    "membership": 1,
+    "principal": "5000.00",
+    "total_due": "5500.00",
+    "status": "REPAID",
+    "due_date": "2026-12-24",
+    "created_at": "2026-12-10T22:21:13.493Z"
+  }
+},
+{
+  "model": "chama.loan",
+  "pk": 2,
+  "fields": {
+    "membership": 2,
+    "principal": "6700.00",
+    "total_due": "7370.00",
+    "status": "APPROVED",
+    "due_date": "2026-12-31",
+    "created_at": "2026-12-10T22:40:00.535Z"
+  }
+},
+{
+  "model": "chama.loan",
+  "pk": 3,
+  "fields": {
+    "membership": 10,
+    "principal": "10000.00",
+    "total_due": "11000.00",
+    "status": "PENDING",
+    "due_date": "2026-12-30",
+    "created_at": "2026-12-11T14:39:52.897Z"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-12-11T00:48:37.419Z",
+    "user": [
+      "Maiyo_Noel"
+    ],
+    "content_type": [
+      "chama",
+      "user"
+    ],
+    "object_id": "1",
+    "object_repr": "maiyo (No phone)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"password\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-12-11T00:50:10.615Z",
+    "user": [
+      "Maiyo_Noel"
+    ],
+    "content_type": [
+      "chama",
+      "user"
+    ],
+    "object_id": "1",
+    "object_repr": "maiyo (254748886950)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"User permissions\", \"Phone number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2026-12-11T00:51:33.376Z",
+    "user": [
+      "Maiyo_Noel"
+    ],
+    "content_type": [
+      "chama",
+      "user"
+    ],
+    "object_id": "2",
+    "object_repr": "maiyo_nosh (254748886950)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"password\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 4,
+  "fields": {
+    "action_time": "2026-12-11T00:51:50.383Z",
+    "user": [
+      "Maiyo_Noel"
+    ],
+    "content_type": [
+      "chama",
+      "user"
+    ],
+    "object_id": "2",
+    "object_repr": "maiyo_nosh (254712345678)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Phone number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 5,
+  "fields": {
+    "action_time": "2026-12-11T11:52:16.527Z",
+    "user": [
+      "Maiyo_Noel"
+    ],
+    "content_type": [
+      "chama",
+      "user"
+    ],
+    "object_id": "1",
+    "object_repr": "Maiyo_Noel (254748886950)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Username\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 6,
+  "fields": {
+    "action_time": "2026-12-11T11:53:06.897Z",
+    "user": [
+      "Maiyo_Noel"
+    ],
+    "content_type": [
+      "chama",
+      "user"
+    ],
+    "object_id": "2",
+    "object_repr": "Kiprono (254712345678)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Username\", \"Id number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 7,
+  "fields": {
+    "action_time": "2026-12-11T11:54:20.553Z",
+    "user": [
+      "Maiyo_Noel"
+    ],
+    "content_type": [
+      "chama",
+      "user"
+    ],
+    "object_id": "3",
+    "object_repr": "Geith (254712345678)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Id number\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 8,
+  "fields": {
+    "action_time": "2026-12-11T11:54:48.218Z",
+    "user": [
+      "Maiyo_Noel"
+    ],
+    "content_type": [
+      "chama",
+      "user"
+    ],
+    "object_id": "4",
+    "object_repr": "Dan (254712345678)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Id number\"]}}]"
+  }
+}
+]

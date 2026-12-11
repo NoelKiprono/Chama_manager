@@ -12,7 +12,7 @@
             <span class="text-muted small"><i
                     class="bi bi-phone me-1"></i>M-Pesa Number: {{ user.phone_number|default:"Not set" }}</span>
         </div>
-        <div class="d-flex gap-2">
+        <div class="d-flex flex-wrap gap-2">
             {% if is_admin or user.is_superuser %}
                 <a href="{% url 'edit_chama' chama.id %}" class="btn btn-outline-dark rounded-3 px-3">
                     <i class="bi bi-pencil-square me-1"></i> Edit Chama
@@ -88,7 +88,7 @@
                         <strong>{{ user.phone_number|default:"your phone" }}</strong>.</p>
                 </div>
                 <div class="col-md-6">
-                    <form method="post" action="{% url 'pay_contribution' chama.id %}" class="d-flex gap-2">
+                    <form method="post" action="{% url 'pay_contribution' chama.id %}" class="d-flex flex-column flex-sm-row gap-2">
                         {% csrf_token %}
                         <div class="input-group">
                             <span class="input-group-text bg-light fw-semibold">KES</span>
@@ -189,7 +189,7 @@
                 <td>
                   <form method="post" action="{% url 'update_member_role' chama.id m.id %}" class="d-flex gap-2">
                     {% csrf_token %}
-                    <select name="role" class="form-select form-select-sm" style="max-width: 160px;">
+                    <select name="role" class="form-select form-select-sm" style="min-width: 135px; max-width: 170px;">
                       <option value="MEMBER" {% if m.role == 'MEMBER' %}selected{% endif %}>Member</option>
                       <option value="TREASURER" {% if m.role == 'TREASURER' %}selected{% endif %}>Treasurer</option>
                       <option value="ADMIN" {% if m.role == 'ADMIN' %}selected{% endif %}>General Admin</option>
