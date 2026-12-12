@@ -1,10 +1,10 @@
-# Chama Manager
+ Chama Manager
 
 A full-stack Django web application for managing Kenyan savings groups (**chamas**), automating monthly contributions via the **Safaricom M-Pesa Daraja API (STK Push)**, and tracking member loans with role-based permissions.
 
 **Live Application:** [https://maiyo.pythonanywhere.com](https://maiyo.pythonanywhere.com)
 
-## Key Features
+ Key Features
 
 - **Role-Based Access Control (Separation of Duties):**
   - **System Admin (`is_superuser`):** Creates new chama groups and manages system records.
@@ -21,7 +21,7 @@ A full-stack Django web application for managing Kenyan savings groups (**chamas
 - **Profile & Identity Validation:** Enforces Kenyan phone numbers (`2547XXXXXXXX` / `2541XXXXXXXX`) and 7–8 digit National ID numbers, editable from the user profile page.
 - **Responsive UI:** Mobile-friendly Bootstrap 5 interface designed for both portrait phone screens and desktop browsers.
 
-## Tech Stack
+ Tech Stack
 
 - **Backend:** Python, Django (MVT Architecture)
 - **Frontend:** Django Templates, Bootstrap 5, Bootstrap Icons, Vanilla JavaScript
@@ -29,7 +29,7 @@ A full-stack Django web application for managing Kenyan savings groups (**chamas
 - **Database:** MySQL (local development via XAMPP & `pymysql`) / SQLite (production on PythonAnywhere)
 - **Hosting & Version Control:** PythonAnywhere, Git & GitHub
 
-## Local Setup
+ Local Setup
 
 1. **Clone the repository:**
    ```bash
@@ -82,12 +82,12 @@ A full-stack Django web application for managing Kenyan savings groups (**chamas
    ngrok http 8000
    ```
 
-## Running Tests
+ Running Tests
 
 ```bash
 python manage.py test
 ```
 
-## Security Note
+ Security Note
 
 All API credentials, secret keys, and local database files (`.env`, `db.sqlite3`) are excluded from version control via `.gitignore`.
